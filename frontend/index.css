@@ -34,3 +34,27 @@ h1
     background-color: black;
     color: white;
 }
+.navbar{
+    border-style: solid;
+    border-radius:20px;
+    border-width:2px;
+    width:1200px;
+    background-color:rgb(215, 221, 146);
+    text-align:center;
+    padding:10px;
+    margin-top:15px;
+    margin-left:auto;
+    margin-right:auto;
+
+}
+.navbar a{
+    text-decoration:none;
+    color:black;
+    font-size:20px;
+    padding:10px;
+}
+.navbar a:hover{
+    background-color: transparent;
+    color: rgb(229, 237, 230);
+    border-radius:20px;
+}
