@@ -1,31 +1,38 @@
-//alert("Hello from Js");
-
-
+//alert("Hello from JS");
 var users = [
     {
-        "name": "John Doe",
-        "gender": "Male",
-        "image": "john.png"
+        'name': "John Doe",
+        'gender': "Male",
+        'image': "john.png"
     },
     {
-        "name": "Jane Smith",
-        "gender": "Female",
-        "image": "jane.png"
+        'name': "Jane Doe",
+        'gender': "Female",
+        'image': "jane.png"
     }
-];
+]
+var currid=0;
+function toggleUser(id){
+    currid = 1-currid;
+    var username = document.getElementById("user-name");
+    var usergender = document.getElementById("user-gender");
+    var userimage = document.getElementById("user-image");
 
-
-
-var curId = 0;
-
-function toggleuser(){
-    curId = 1-curId;
-
-    var userName = document.getElementById("username");
-    var userGender = document.getElementById("user-gender");
-    var userImage = document.getElementById("user-image");
-
-    userName.innerHTML = users[curId].name;
-    userGender.innerHTML = users[curId].gender;
-    userImage.src = users[curId].image;
+    username.innerHTML = users[currid].name;
+    usergender.innerHTML = users[currid].gender;
+    userimage.src = users[currid].image;
+}
+function randomUser()
+{
+    fetch('https://randomuser.me/api/')
+    .then(response => response.json())
+    .then(data => {
+        var user = data.results[0];
+        var username = document.getElementById("user-name");
+        var usergender = document.getElementById("user-gender");
+        var userimage = document.getElementById("user-image");
+        username.innerHTML = user.name.first + " " + user.name.last;
+        usergender.innerHTML = user.gender;
+        userimage.src = user.picture.large;
+    });
 }
