@@ -10,11 +10,28 @@
 <script src="index.js"></script>
 <body>
     <div class="card">
-        <img src="john.png" alt="john image">
-        <h3>John Doe</h3>
-        <p>Male</p>
-        <button>Toggle user</button><br>
+        <img src="john.png" alt="john image" id="user-image">
+        <h3 id="user-name">John Doe</h3>
+        <p id="user-gender">Male</p>
+        <button onclick="toggleUser()">Toggle user</button><br>
         <button>Random user</button>
-    </div>    
-</body>
-</html>
+    </div>
+    
+    <script>
+        function toggleUser() {
+            const userImage = document.getElementById('user-image');
+            const userName = document.getElementById('user-name');
+            const userGender = document.getElementById('user-gender');
+
+            if (userName.textContent === 'John Doe') {
+                userImage.src = 'jane.png';
+                userName.textContent = 'Jane Smith';
+                userGender.textContent = 'Female';
+            } else {
+                userImage.src = 'john.png';
+                userName.textContent = 'John Doe';
+                userGender.textContent = 'Male';
+            }
+        }
+    </script>
+</body> 
